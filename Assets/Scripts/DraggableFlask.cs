@@ -174,6 +174,11 @@ public class DraggableFlask : MonoBehaviour
         {
             _currentSlot = bestSlot;
             _currentSlot.SetOccupyingFlask(this);
+            GameWinManager winManager = FindAnyObjectByType<GameWinManager>();
+            if (winManager != null)
+            {
+                winManager.CheckWinCondition();
+            }
 
             _targetPosition = bestSlot.transform.position;
             _hasTargetPosition = true;

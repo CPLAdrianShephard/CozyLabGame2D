@@ -82,4 +82,8 @@ public class FlaskSlot : MonoBehaviour
             _outlineRenderer.color = _slotColor;
         }
     }
+    public bool HasMatchingFlask()
+    {
+        return _occupyingFlask != null && _occupyingFlask.FlaskColorId == _expectedColorId;
+    }
 }
